@@ -73,26 +73,26 @@
 //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
 #define FOAMCUTTER_XYUV
 
-// Map E0 stepper to J axis for Creality V4 board (4 stepper drivers for 5-axis foam cutter)
+// Map Z stepper to I axis for FOAMCUTTER_XYUV kinematics (4-axis foam cutter)
+#define I_STEP_PIN Z_STEP_PIN
+#define I_DIR_PIN  Z_DIR_PIN
+#define I_ENABLE_PIN Z_ENABLE_PIN
+
+// Map E0 stepper to J axis for FOAMCUTTER_XYUV kinematics (4-axis foam cutter)
 #define J_STEP_PIN E0_STEP_PIN
 #define J_DIR_PIN  E0_DIR_PIN
 #define J_ENABLE_PIN E0_ENABLE_PIN
-
-// Map X stepper to I axis for FOAMCUTTER_XYUV kinematics (X and I work together)
-#define I_STEP_PIN X_STEP_PIN
-#define I_DIR_PIN  X_DIR_PIN
-#define I_ENABLE_PIN X_ENABLE_PIN
 
 // Hot Wire Control Pins for Creality V4 board (reusing heater pins)
 #define SPINDLE_LASER_ENA_PIN PA1    // PA1 - Hot wire enable
 #define SPINDLE_LASER_PWM_PIN PA1    // PA1 - Hot wire PWM control
 
 // Map I and J axis endstop pins for FOAMCUTTER_XYUV kinematics
-// Since I axis shares X stepper, use X endstop
-#define I_MIN_PIN X_STOP_PIN
-#define I_MAX_PIN X_STOP_PIN
+// I axis uses Z stepper, so use Z endstop
+#define I_MIN_PIN Z_STOP_PIN
+#define I_MAX_PIN Z_STOP_PIN
 
-// Since J axis uses E0 stepper, disable endstops (no physical endstops on E0)
+// J axis uses E0 stepper, disable endstops (no physical endstops on E0)
 #define J_MIN_PIN -1
 #define J_MAX_PIN -1
 
@@ -1426,14 +1426,11 @@
 // @section machine
 
 // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
-#define INVERT_X_DIR true
-#define INVERT_Y_DIR false
+#define INVERT_X_DIR true 
+#define INVERT_Y_DIR true
 //#define INVERT_Z_DIR false
-#define INVERT_I_DIR true
-#define INVERT_J_DIR false
-//#define INVERT_K_DIR false
-//#define INVERT_U_DIR false
-//#define INVERT_V_DIR false
+#define INVERT_I_DIR false  // I axis uses Z stepper
+#define INVERT_J_DIR false  // J axis uses E0 stepper
 //#define INVERT_W_DIR false
 
 // @section extruder
