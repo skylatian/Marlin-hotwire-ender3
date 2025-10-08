@@ -72,6 +72,30 @@
 #define STRING_CONFIG_H_AUTHOR "(none, default config)" // Who made the changes.
 //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
 #define FOAMCUTTER_XYUV
+
+// Map E0 stepper to J axis for Creality V4 board (4 stepper drivers for 5-axis foam cutter)
+#define J_STEP_PIN E0_STEP_PIN
+#define J_DIR_PIN  E0_DIR_PIN
+#define J_ENABLE_PIN E0_ENABLE_PIN
+
+// Map X stepper to I axis for FOAMCUTTER_XYUV kinematics (X and I work together)
+#define I_STEP_PIN X_STEP_PIN
+#define I_DIR_PIN  X_DIR_PIN
+#define I_ENABLE_PIN X_ENABLE_PIN
+
+// Hot Wire Control Pins for Creality V4 board (reusing heater pins)
+#define SPINDLE_LASER_ENA_PIN PA1    // PA1 - Hot wire enable
+#define SPINDLE_LASER_PWM_PIN PA1    // PA1 - Hot wire PWM control
+
+// Map I and J axis endstop pins for FOAMCUTTER_XYUV kinematics
+// Since I axis shares X stepper, use X endstop
+#define I_MIN_PIN X_STOP_PIN
+#define I_MAX_PIN X_STOP_PIN
+
+// Since J axis uses E0 stepper, disable endstops (no physical endstops on E0)
+#define J_MIN_PIN -1
+#define J_MAX_PIN -1
+
 /**
  * *** VENDORS PLEASE READ ***
  *
@@ -83,11 +107,11 @@
  * respectfully request that you retain the unmodified Marlin boot screen.
  */
 
-// Show the Marlin bootscreen on startup. ** ENABLE FOR PRODUCTION **
-#define SHOW_BOOTSCREEN
+// Disable bootscreen for foam cutter (no LCD)
+//#define SHOW_BOOTSCREEN
 
-// Show the bitmap in Marlin/_Bootscreen.h on startup.
-#define SHOW_CUSTOM_BOOTSCREEN
+// Disable custom bootscreen for foam cutter (no LCD)
+//#define SHOW_CUSTOM_BOOTSCREEN
 
 // Show the bitmap in Marlin/_Statusscreen.h on the status screen.
 //#define CUSTOM_STATUS_SCREEN_IMAGE
@@ -96,7 +120,7 @@
 
 // Choose the name from boards.h that matches your setup
 #ifndef MOTHERBOARD
-  #define MOTHERBOARD BOARD_RAMPS_14_SF
+  #define MOTHERBOARD BOARD_CREALITY_V4
 #endif
 
 /**
@@ -107,7 +131,7 @@
  *
  * :[-1, 0, 1, 2, 3, 4, 5, 6, 7]
  */
-#define SERIAL_PORT 0
+#define SERIAL_PORT 1
 
 /**
  * Serial Port Baud Rate
@@ -2159,7 +2183,8 @@
  *
  * :{ 'en':'English', 'an':'Aragonese', 'bg':'Bulgarian', 'ca':'Catalan', 'cz':'Czech', 'da':'Danish', 'de':'German', 'el':'Greek (Greece)', 'el_CY':'Greek (Cyprus)', 'es':'Spanish', 'eu':'Basque-Euskera', 'fi':'Finnish', 'fr':'French', 'gl':'Galician', 'hr':'Croatian', 'hu':'Hungarian', 'it':'Italian', 'jp_kana':'Japanese', 'ko_KR':'Korean (South Korea)', 'nl':'Dutch', 'pl':'Polish', 'pt':'Portuguese', 'pt_br':'Portuguese (Brazilian)', 'ro':'Romanian', 'ru':'Russian', 'sk':'Slovak', 'sv':'Swedish', 'tr':'Turkish', 'uk':'Ukrainian', 'vi':'Vietnamese', 'zh_CN':'Chinese (Simplified)', 'zh_TW':'Chinese (Traditional)' }
  */
-#define LCD_LANGUAGE en
+// Disable LCD for foam cutter (no display needed)
+//#define LCD_LANGUAGE en
 
 /**
  * LCD Character Set
@@ -2183,14 +2208,16 @@
  *
  * :['JAPANESE', 'WESTERN', 'CYRILLIC']
  */
-#define DISPLAY_CHARSET_HD44780 JAPANESE
+// Disable LCD character set for foam cutter
+//#define DISPLAY_CHARSET_HD44780 JAPANESE
 
 /**
  * Info Screen Style (0:Classic, 1:Průša)
  *
  * :[0:'Classic', 1:'Průša']
  */
-#define LCD_INFO_SCREEN_STYLE 0
+// Disable LCD info screen for foam cutter
+//#define LCD_INFO_SCREEN_STYLE 0
 
 /**
  * SD CARD
@@ -2268,7 +2295,8 @@
 //
 // Add individual axis homing items (Home X, Home Y, and Home Z) to the LCD menu.
 //
-#define INDIVIDUAL_AXIS_HOMING_MENU
+// Disable LCD menu for foam cutter
+//#define INDIVIDUAL_AXIS_HOMING_MENU
 //#define INDIVIDUAL_AXIS_HOMING_SUBMENU
 
 //
@@ -2458,7 +2486,8 @@
 // RepRapDiscount FULL GRAPHIC Smart Controller
 // https://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller
 //
-#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+// Disable LCD controller for foam cutter
+//#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
 
 //
 // K.3D Full Graphic Smart Controller
@@ -2606,11 +2635,12 @@
 //
 // SAV OLEd LCD module support using either SSD1306 or SH1106 based LCD modules
 //
+// Disable SAV 3DGLCD for foam cutter
 //#define SAV_3DGLCD
-#if ENABLED(SAV_3DGLCD)
-  #define U8GLIB_SSD1306
-  //#define U8GLIB_SH1106
-#endif
+//#if ENABLED(SAV_3DGLCD)
+//  #define U8GLIB_SSD1306
+//  //#define U8GLIB_SH1106
+//#endif
 
 //
 // TinyBoy2 128x64 OLED / Encoder Panel
@@ -2937,7 +2967,7 @@
 // Use software PWM to drive the fan, as for the heaters. This uses a very low frequency
 // which is not as annoying as with the hardware PWM. On the other hand, if this frequency
 // is too low, you should also increment SOFT_PWM_SCALE.
-//#define FAN_SOFT_PWM
+#define FAN_SOFT_PWM
 
 // Incrementing this by 1 will double the software PWM frequency,
 // affecting heaters, and the fan if FAN_SOFT_PWM is enabled.
