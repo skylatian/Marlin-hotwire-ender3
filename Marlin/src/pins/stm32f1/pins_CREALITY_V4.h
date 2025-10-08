@@ -27,9 +27,10 @@
 
 #include "env_validate.h"
 
-#if HAS_MULTI_HOTEND || E_STEPPERS > 1
-  #error "Creality V4 only supports one hotend / E-stepper. Comment out this line to continue."
-#endif
+// Comment out this restriction for foam cutter use with J axis mapped to E0
+// #if HAS_MULTI_HOTEND || E_STEPPERS > 1
+//   #error "Creality V4 only supports one hotend / E-stepper. Comment out this line to continue."
+// #endif
 
 #ifndef BOARD_INFO_NAME
   #define BOARD_INFO_NAME      "Creality V4"
