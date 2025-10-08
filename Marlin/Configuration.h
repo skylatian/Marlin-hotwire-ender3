@@ -107,11 +107,11 @@
  * respectfully request that you retain the unmodified Marlin boot screen.
  */
 
-// Disable bootscreen for foam cutter (no LCD)
-//#define SHOW_BOOTSCREEN
+// Re-enable bootscreen for display support
+#define SHOW_BOOTSCREEN
 
-// Disable custom bootscreen for foam cutter (no LCD)
-//#define SHOW_CUSTOM_BOOTSCREEN
+// Re-enable custom bootscreen for display support
+#define SHOW_CUSTOM_BOOTSCREEN
 
 // Show the bitmap in Marlin/_Statusscreen.h on the status screen.
 //#define CUSTOM_STATUS_SCREEN_IMAGE
@@ -2183,8 +2183,8 @@
  *
  * :{ 'en':'English', 'an':'Aragonese', 'bg':'Bulgarian', 'ca':'Catalan', 'cz':'Czech', 'da':'Danish', 'de':'German', 'el':'Greek (Greece)', 'el_CY':'Greek (Cyprus)', 'es':'Spanish', 'eu':'Basque-Euskera', 'fi':'Finnish', 'fr':'French', 'gl':'Galician', 'hr':'Croatian', 'hu':'Hungarian', 'it':'Italian', 'jp_kana':'Japanese', 'ko_KR':'Korean (South Korea)', 'nl':'Dutch', 'pl':'Polish', 'pt':'Portuguese', 'pt_br':'Portuguese (Brazilian)', 'ro':'Romanian', 'ru':'Russian', 'sk':'Slovak', 'sv':'Swedish', 'tr':'Turkish', 'uk':'Ukrainian', 'vi':'Vietnamese', 'zh_CN':'Chinese (Simplified)', 'zh_TW':'Chinese (Traditional)' }
  */
-// Disable LCD for foam cutter (no display needed)
-//#define LCD_LANGUAGE en
+// Re-enable LCD language for display support
+#define LCD_LANGUAGE en
 
 /**
  * LCD Character Set
@@ -2208,16 +2208,16 @@
  *
  * :['JAPANESE', 'WESTERN', 'CYRILLIC']
  */
-// Disable LCD character set for foam cutter
-//#define DISPLAY_CHARSET_HD44780 JAPANESE
+// Re-enable LCD character set for display support
+#define DISPLAY_CHARSET_HD44780 JAPANESE
 
 /**
  * Info Screen Style (0:Classic, 1:Průša)
  *
  * :[0:'Classic', 1:'Průša']
  */
-// Disable LCD info screen for foam cutter
-//#define LCD_INFO_SCREEN_STYLE 0
+// Re-enable LCD info screen for display support
+#define LCD_INFO_SCREEN_STYLE 0
 
 /**
  * SD CARD
@@ -2295,8 +2295,8 @@
 //
 // Add individual axis homing items (Home X, Home Y, and Home Z) to the LCD menu.
 //
-// Disable LCD menu for foam cutter
-//#define INDIVIDUAL_AXIS_HOMING_MENU
+// Re-enable LCD menu for display support
+#define INDIVIDUAL_AXIS_HOMING_MENU
 //#define INDIVIDUAL_AXIS_HOMING_SUBMENU
 
 //
@@ -2486,8 +2486,9 @@
 // RepRapDiscount FULL GRAPHIC Smart Controller
 // https://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller
 //
-// Disable LCD controller for foam cutter
-//#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+// Enable CR10 stock display for Creality V4 (uses RET6_12864_LCD pins)
+#define CR10_STOCKDISPLAY
+#define RET6_12864_LCD
 
 //
 // K.3D Full Graphic Smart Controller
