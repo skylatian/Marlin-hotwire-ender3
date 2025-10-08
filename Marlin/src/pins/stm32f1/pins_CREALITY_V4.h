@@ -71,9 +71,9 @@
 //
 // Limit Switches
 //
-#define X_STOP_PIN                          PA5
+#define X_STOP_PIN                          PA7
 #define Y_STOP_PIN                          PA6
-#define Z_STOP_PIN                          PA7
+#define Z_STOP_PIN                          PA5
 
 #ifndef Z_MIN_PROBE_PIN
   #define Z_MIN_PROBE_PIN                   PB1   // BLTouch IN
